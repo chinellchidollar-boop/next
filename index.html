@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXESTREET - Premium Fashion Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#111827;
+      --secondary:#1f2937;
+      --accent:#f59e0b;
+      --light:#f9fafb;
+      --gray:#6b7280;
+      --white:#ffffff;
+      --danger:#ef4444;
+      --success:#10b981;
+      --shadow:0 10px 30px rgba(0,0,0,0.1);
+      --radius:18px;
+      --transition:0.4s ease;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:var(--light);
+      color:var(--primary);
+      overflow-x:hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:var(--accent);
+      border-radius:20px;
+    }
+
+    /* Header */
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      background:rgba(17,24,39,0.92);
+      backdrop-filter:blur(10px);
+      padding:18px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      color:white;
+      font-size:30px;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+
+    .logo span{
+      color:var(--accent);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:30px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:var(--transition);
+      position:relative;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0;
+      height:2px;
+      background:var(--accent);
+      transition:var(--transition);
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    .header-icons{
+      display:flex;
+      gap:15px;
+      align-items:center;
+    }
+
+    .icon-btn{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      border:none;
+      cursor:pointer;
+      background:rgba(255,255,255,0.1);
+      color:white;
+      font-size:18px;
+      transition:var(--transition);
+    }
+
+    .icon-btn:hover{
+      background:var(--accent);
+      transform:translateY(-3px);
+    }
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1600&q=80') center/cover;
+      display:flex;
+      align-items:center;
+      padding:0 8%;
+      color:white;
+      position:relative;
+    }
+
+    .hero-content{
+      max-width:700px;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero h1{
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .hero p{
+      font-size:20px;
+      line-height:1.8;
+      margin-bottom:35px;
+      color:#e5e7eb;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 34px;
+      border-radius:50px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+      transition:var(--transition);
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .primary-btn{
+      background:var(--accent);
+      color:black;
+    }
+
+    .secondary-btn{
+      background:transparent;
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.02);
+    }
+
+    /* Stats */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+      padding:80px 8%;
+      background:white;
+    }
+
+    .stat-box{
+      text-align:center;
+      padding:40px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      transition:var(--transition);
+    }
+
+    .stat-box:hover{
+      transform:translateY(-10px);
+    }
+
+    .stat-box h2{
+      font-size:50px;
+      color:var(--accent);
+      margin-bottom:10px;
+    }
+
+    /* Section */
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:48px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:var(--gray);
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    /* Filters */
+    .filters{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-bottom:50px;
+    }
+
+    .filter-btn{
+      padding:12px 24px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      font-weight:600;
+      transition:var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover{
+      background:var(--accent);
+      color:black;
+    }
+
+    /* Products */
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:var(--transition);
+      position:relative;
+    }
+
+    .product-card:hover{
+      transform:translateY(-12px);
+    }
+
+    .product-image{
+      position:relative;
+      overflow:hidden;
+      height:350px;
+    }
+
+    .product-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:1s ease;
+    }
+
+    .product-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .badge{
+      position:absolute;
+      top:15px;
+      left:15px;
+      background:var(--danger);
+      color:white;
+      padding:8px 14px;
+      border-radius:50px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .product-actions{
+      position:absolute;
+      right:15px;
+      top:15px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      opacity:0;
+      transform:translateX(30px);
+      transition:var(--transition);
+    }
+
+    .product-card:hover .product-actions{
+      opacity:1;
+      transform:translateX(0);
+    }
+
+    .action-btn{
+      width:42px;
+      height:42px;
+      border:none;
+      border-radius:50%;
+      background:white;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      transition:var(--transition);
+    }
+
+    .action-btn:hover{
+      background:var(--accent);
+      transform:scale(1.1);
+    }
+
+    .product-content{
+      padding:25px;
+    }
+
+    .category{
+      color:var(--accent);
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .product-content h3{
+      margin-bottom:12px;
+      font-size:22px;
+    }
+
+    .stars{
+      color:#fbbf24;
+      margin-bottom:15px;
+    }
+
+    .price-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .price{
+      font-size:26px;
+      font-weight:800;
+    }
+
+    .old-price{
+      text-decoration:line-through;
+      color:var(--gray);
+      font-size:16px;
+      margin-left:8px;
+    }
+
+    .cart-btn{
+      padding:12px 18px;
+      border:none;
+      background:var(--primary);
+      color:white;
+      border-radius:50px;
+      cursor:pointer;
+      font-weight:600;
+      transition:var(--transition);
+    }
+
+    .cart-btn:hover{
+      background:var(--accent);
+      color:black;
+    }
+
+    /* Banner */
+    .banner{
+      background:linear-gradient(135deg,#111827,#1f2937);
+      color:white;
+      border-radius:40px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      overflow:hidden;
+      padding:0;
+    }
+
+    .banner-content{
+      padding:70px;
+    }
+
+    .banner-content h2{
+      font-size:52px;
+      margin-bottom:20px;
+    }
+
+    .banner-content p{
+      line-height:1.8;
+      margin-bottom:30px;
+      color:#d1d5db;
+    }
+
+    .banner img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* Testimonials */
+    .testimonials{
+      background:white;
+    }
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .testimonial-card{
+      background:var(--light);
+      padding:40px;
+      border-radius:var(--radius);
+      transition:var(--transition);
+      box-shadow:var(--shadow);
+    }
+
+    .testimonial-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .testimonial-card p{
+      line-height:1.9;
+      color:var(--gray);
+      margin:25px 0;
+    }
+
+    .user{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .user img{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    /* Newsletter */
+    .newsletter{
+      text-align:center;
+      background:linear-gradient(135deg,var(--accent),#fbbf24);
+      border-radius:40px;
+      color:black;
+    }
+
+    .newsletter h2{
+      font-size:48px;
+      margin-bottom:20px;
+    }
+
+    .newsletter p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .newsletter-form{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .newsletter-form input{
+      width:400px;
+      max-width:100%;
+      padding:18px;
+      border:none;
+      border-radius:50px;
+      font-size:16px;
+    }
+
+    /* Footer */
+    footer{
+      background:#0f172a;
+      color:white;
+      padding:80px 8% 30px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:40px;
+      margin-bottom:50px;
+    }
+
+    .footer-col h3{
+      margin-bottom:25px;
+      font-size:22px;
+    }
+
+    .footer-col p,
+    .footer-col a{
+      color:#cbd5e1;
+      line-height:2;
+      text-decoration:none;
+      transition:var(--transition);
+    }
+
+    .footer-col a:hover{
+      color:var(--accent);
+    }
+
+    .copyright{
+      border-top:1px solid rgba(255,255,255,0.1);
+      padding-top:30px;
+      text-align:center;
+      color:#94a3b8;
+    }
+
+    /* Floating Cart */
+    .floating-cart{
+      position:fixed;
+      right:30px;
+      bottom:30px;
+      width:70px;
+      height:70px;
+      background:var(--accent);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      cursor:pointer;
+      box-shadow:0 15px 30px rgba(0,0,0,0.2);
+      z-index:1000;
+      animation:float 3s infinite ease-in-out;
+    }
+
+    .cart-count{
+      position:absolute;
+      top:-5px;
+      right:-5px;
+      background:var(--danger);
+      width:28px;
+      height:28px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      top:100px;
+      right:30px;
+      background:var(--success);
+      color:white;
+      padding:18px 30px;
+      border-radius:12px;
+      opacity:0;
+      pointer-events:none;
+      transition:0.5s ease;
+      z-index:2000;
+      box-shadow:var(--shadow);
+    }
+
+    .toast.show{
+      opacity:1;
+      transform:translateY(10px);
+    }
+
+    /* Animations */
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    /* Responsive */
+    @media(max-width:1100px){
+      .hero h1{
+        font-size:55px;
+      }
+
+      .banner{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:900px){
+      nav{
+        display:none;
+      }
+
+      .stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .hero h1{
+        font-size:48px;
+      }
+    }
+
+    @media(max-width:600px){
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+
+      .section-title h2,
+      .banner-content h2,
+      .newsletter h2{
+        font-size:34px;
+      }
+
+      .banner-content{
+        padding:40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">Item added to cart</div>
+
+  <header>
+    <div class="logo">LUXE<span>STREET</span></div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#collections">Collections</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-icons">
+      <button class="icon-btn">🔍</button>
+      <button class="icon-btn" id="openLogin">👤</button>
+      <button class="icon-btn">❤</button>
+      <button class="icon-btn">🛒</button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Premium Fashion For The New Generation</h1>
+      <p>
+        Discover luxury streetwear, modern fashion collections, and exclusive
+        designer outfits crafted for trendsetters.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#products" class="btn primary-btn">Shop Collection</a>
+        <a href="#collections" class="btn secondary-btn">Explore More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-box">
+      <h2>25K+</h2>
+      <p>Happy Customers</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>900+</h2>
+      <p>Premium Products</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>120+</h2>
+      <p>Fashion Brands</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>4.9★</h2>
+      <p>Customer Ratings</p>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="section-title">
+      <h2>Trending Products</h2>
+      <p>
+        Explore our latest premium fashion collection designed with luxury,
+        elegance, and comfort.
+      </p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Men</button>
+      <button class="filter-btn">Women</button>
+      <button class="filter-btn">Shoes</button>
+      <button class="filter-btn">Luxury</button>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-image">
+          <span class="badge">NEW</span>
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80">
+
+          <div class="product-actions">
+            <button class="action-btn">❤</button>
+            <button class="action-btn">👁</button>
+            <button class="action-btn">🔄</button>
+          </div>
+        </div>
+
+        <div class="product-content">
+          <div class="category">Streetwear</div>
+          <h3>Oversized Premium Tee</h3>
+          <div class="stars">★★★★★</div>
+
+          <div class="price-row">
+            <div>
+              <span class="price">$89</span>
+              <span class="old-price">$120</span>
+            </div>
+
+            <button class="cart-btn add-cart">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <span class="badge">HOT</span>
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80">
+
+          <div class="product-actions">
+            <button class="action-btn">❤</button>
+            <button class="action-btn">👁</button>
+            <button class="action-btn">🔄</button>
+          </div>
+        </div>
+
+        <div class="product-content">
+          <div class="category">Hoodies</div>
+          <h3>Luxury Street Hoodie</h3>
+          <div class="stars">★★★★★</div>
+
+          <div class="price-row">
+            <div>
+              <span class="price">$140</span>
+              <span class="old-price">$180</span>
+            </div>
+
+            <button class="cart-btn add-cart">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <span class="badge">SALE</span>
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80">
+
+          <div class="product-actions">
+            <button class="action-btn">❤</button>
+            <button class="action-btn">👁</button>
+            <button class="action-btn">🔄</button>
+          </div>
+        </div>
+
+        <div class="product-content">
+          <div class="category">Women</div>
+          <h3>Designer Fashion Jacket</h3>
+          <div class="stars">★★★★★</div>
+
+          <div class="price-row">
+            <div>
+              <span class="price">$175</span>
+              <span class="old-price">$240</span>
+            </div>
+
+            <button class="cart-btn add-cart">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">
+          <span class="badge">LIMITED</span>
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80">
+
+          <div class="product-actions">
+            <button class="action-btn">❤</button>
+            <button class="action-btn">👁</button>
+            <button class="action-btn">🔄</button>
+          </div>
+        </div>
+
+        <div class="product-content">
+          <div class="category">Sneakers</div>
+          <h3>Luxury Sneakers X</h3>
+          <div class="stars">★★★★★</div>
+
+          <div class="price-row">
+            <div>
+              <span class="price">$290</span>
+              <span class="old-price">$350</span>
+            </div>
+
+            <button class="cart-btn add-cart">Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="collections">
+    <div class="banner">
+      <div class="banner-content">
+        <h2>Summer Luxury Collection 2026</h2>
+        <p>
+          Upgrade your style with premium fabrics, elite fashion designs,
+          handcrafted streetwear, and modern luxury aesthetics.
+        </p>
+
+        <a href="#" class="btn primary-btn">Discover Collection</a>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80">
+    </div>
+  </section>
+
+  <section class="testimonials" id="reviews">
+    <div class="section-title">
+      <h2>Customer Reviews</h2>
+      <p>
+        Thousands of fashion lovers trust LUXESTREET for premium clothing and
+        luxury experiences.
+      </p>
+    </div>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          Absolutely incredible quality. The designs are modern and luxurious.
+          Fast delivery and excellent customer support.
+        </p>
+
+        <div class="user">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+          <div>
+            <h4>Jessica Morgan</h4>
+            <span>Fashion Influencer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          The hoodie quality shocked me. Premium material and perfect fit.
+          Definitely buying again.
+        </p>
+
+        <div class="user">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+          <div>
+            <h4>Daniel Cooper</h4>
+            <span>Entrepreneur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>
+          One of the best fashion websites I have ever used. Smooth shopping
+          experience and beautiful design.
+        </p>
+
+        <div class="user">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg">
+
+          <div>
+            <h4>Sophia Williams</h4>
+            <span>Model</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="newsletter" id="contact">
+    <h2>Join Our Fashion Community</h2>
+
+    <p>
+      Subscribe for exclusive discounts, luxury drops, premium offers, and
+      early access to new collections.
+    </p>
+
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email">
+      <button class="btn primary-btn">Subscribe</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <h3>LUXESTREET</h3>
+        <p>
+          The future of luxury fashion and premium streetwear.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="#">About Us</a><br>
+        <a href="#">Careers</a><br>
+        <a href="#">Stores</a><br>
+        <a href="#">Blog</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="#">Help Center</a><br>
+        <a href="#">Shipping</a><br>
+        <a href="#">Returns</a><br>
+        <a href="#">Privacy Policy</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>Email: support@luxestreet.com</p>
+        <p>Phone: +1 234 567 890</p>
+        <p>Available 24/7</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 LUXESTREET. All Rights Reserved.
+    </div>
+    <!-- Login Modal -->
+  <div id="loginModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:6000;padding:20px;">
+    <div style="background:white;width:450px;max-width:100%;border-radius:25px;padding:40px;position:relative;animation:fadeUp 0.5s ease;">
+      <button id="closeLogin" style="position:absolute;right:20px;top:20px;border:none;background:#ef4444;color:white;width:35px;height:35px;border-radius:50%;cursor:pointer;">✕</button>
+
+      <h2 style="margin-bottom:10px;font-size:35px;">Welcome Back</h2>
+      <p style="color:#6b7280;margin-bottom:30px;">Login to continue shopping</p>
+
+      <input type="email" placeholder="Email Address" style="width:100%;padding:18px;border:1px solid #ddd;border-radius:12px;margin-bottom:18px;font-size:15px;">
+
+      <input type="password" placeholder="Password" style="width:100%;padding:18px;border:1px solid #ddd;border-radius:12px;margin-bottom:20px;font-size:15px;">
+
+      <button style="width:100%;padding:18px;border:none;background:#111827;color:white;border-radius:50px;font-weight:700;font-size:16px;cursor:pointer;">
+        Login Account
+      </button>
+
+      <div style="text-align:center;margin:25px 0;color:#6b7280;">or continue with</div>
+
+      <div style="display:flex;gap:15px;">
+        <button style="flex:1;padding:15px;border:none;background:#f3f4f6;border-radius:50px;font-weight:600;cursor:pointer;">Google</button>
+        <button style="flex:1;padding:15px;border:none;background:#f3f4f6;border-radius:50px;font-weight:600;cursor:pointer;">Apple</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+</footer>
+
+  <div class="floating-cart">
+    🛒
+    <div class="cart-count" id="cart-count">0</div>
+  </div>
+
+  <!-- Shopping Cart Sidebar -->
+  <div id="cartSidebar" style="position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100vh;background:white;z-index:5000;box-shadow:-10px 0 40px rgba(0,0,0,0.2);padding:30px;transition:0.5s ease;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
+      <h2 style="font-size:30px;">Your Cart</h2>
+      <button id="closeCart" style="border:none;background:#ef4444;color:white;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;">✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div style="margin-top:30px;border-top:2px solid #eee;padding-top:20px;">
+      <h3 style="margin-bottom:15px;">Total: <span id="totalPrice">$0</span></h3>
+
+      <button style="width:100%;padding:18px;border:none;background:#111827;color:white;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:15px;">
+        Proceed To Checkout
+      </button>
+
+      <button style="width:100%;padding:18px;border:none;background:#f59e0b;color:black;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;">
+        Pay With Card
+      </button>
+    </div>
+  </div>
+
+  <!-- Premium Features -->
+  <section style="padding:100px 8%;background:white;">
+
+    <div class="section-title">
+      <h2>Why Shop With Us</h2>
+      <p>
+        Experience secure shopping, premium quality, worldwide delivery,
+        and luxury customer service.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;">
+
+      <div style="background:#f9fafb;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.06);text-align:center;">
+        <div style="font-size:50px;margin-bottom:20px;">🚚</div>
+        <h3 style="margin-bottom:15px;">Fast Worldwide Delivery</h3>
+        <p style="color:#6b7280;line-height:1.8;">
+          Get your luxury fashion items delivered quickly anywhere in the world.
+        </p>
+      </div>
+
+      <div style="background:#f9fafb;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.06);text-align:center;">
+        <div style="font-size:50px;margin-bottom:20px;">🔒</div>
+        <h3 style="margin-bottom:15px;">100% Secure Payment</h3>
+        <p style="color:#6b7280;line-height:1.8;">
+          Multiple payment methods with secure encrypted checkout systems.
+        </p>
+      </div>
+
+      <div style="background:#f9fafb;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.06);text-align:center;">
+        <div style="font-size:50px;margin-bottom:20px;">💎</div>
+        <h3 style="margin-bottom:15px;">Premium Quality</h3>
+        <p style="color:#6b7280;line-height:1.8;">
+          Carefully selected luxury fabrics and elite designer products.
+        </p>
+      </div>
+
+      <div style="background:#f9fafb;padding:40px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.06);text-align:center;">
+        <div style="font-size:50px;margin-bottom:20px;">↩</div>
+        <h3 style="margin-bottom:15px;">Easy Returns</h3>
+        <p style="color:#6b7280;line-height:1.8;">
+          Hassle-free return policy for all fashion collections.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+
+    // REALISTIC ECOMMERCE CART SYSTEM
+    const products = [
+      {
+        name:'Oversized Premium Tee',
+        price:89
+      },
+      {
+        name:'Luxury Street Hoodie',
+        price:140
+      },
+      {
+        name:'Designer Fashion Jacket',
+        price:175
+      },
+      {
+        name:'Luxury Sneakers X',
+        price:290
+      }
+    ];
+
+    let total = 0;
+    let cartHTML = '';
+
+    const sidebar = document.getElementById('cartSidebar');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const totalPrice = document.getElementById('totalPrice');
+
+    document.querySelector('.floating-cart').addEventListener('click', () => {
+      sidebar.style.right = '0';
+    });
+
+    closeCart.addEventListener('click', () => {
+      sidebar.style.right = '-420px';
+    });
+
+    // Cart Logic
+    let count = 0;
+    const cartButtons = document.querySelectorAll('.add-cart');
+    const cartCount = document.getElementById('cart-count');
+    const toast = document.getElementById('toast');
+
+    cartButtons.forEach((button,index) => {
+      button.addEventListener('click', () => {
+        count++;
+        cartCount.innerText = count;
+
+        total += products[index].price;
+
+        cartHTML += `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee;">
+            <div>
+              <h4 style="margin-bottom:5px;">${products[index].name}</h4>
+              <p style="color:#6b7280;">Premium Fashion Item</p>
+            </div>
+
+            <strong>$${products[index].price}</strong>
+          </div>
+        `;
+
+        cartItems.innerHTML = cartHTML;
+        totalPrice.innerText = '$' + total;
+
+        toast.innerText = products[index].name + ' added to cart';
+        toast.classList.add('show');
+
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2000);
+      });
+    });
+
+    // Filter Buttons Animation
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Scroll Reveal
+    const revealElements = document.querySelectorAll(
+      '.product-card, .stat-box, .testimonial-card, .banner, .newsletter'
+    );
+
+    function revealOnScroll(){
+      const triggerBottom = window.innerHeight * 0.85;
+
+      revealElements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+
+        if(top < triggerBottom){
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+    }
+
+    revealElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(40px)';
+      el.style.transition = 'all 0.8s ease';
+    });
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // LOGIN MODAL
+    const loginModal = document.getElementById('loginModal');
+    const openLogin = document.getElementById('openLogin');
+    const closeLogin = document.getElementById('closeLogin');
+
+    openLogin.addEventListener('click', () => {
+      loginModal.style.display = 'flex';
+    });
+
+    closeLogin.addEventListener('click', () => {
+      loginModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if(e.target === loginModal){
+        loginModal.style.display = 'none';
+      }
+    });
+
+    // PRODUCT SEARCH SYSTEM
+    const searchBtn = document.querySelector('.header-icons .icon-btn');
+
+    searchBtn.addEventListener('click', () => {
+      const search = prompt('Search products:');
+
+      if(search){
+        alert('Searching for: ' + search + '
+
+This can be connected to a real backend/database.');
+      }
+    });
+
+    // FAKE PAYMENT CHECKOUT
+    document.querySelectorAll('button').forEach(btn => {
+      if(btn.innerText.includes('Checkout')){
+        btn.addEventListener('click', () => {
+          alert('Checkout system ready. You can connect Stripe, Flutterwave, Paystack, or PayPal API.');
+        });
+      }
+    });
+
+    // Dynamic Header Background
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+
+      if(window.scrollY > 100){
+        header.style.padding = '14px 7%';
+        header.style.background = '#111827';
+      } else {
+        header.style.padding = '18px 7%';
+        header.style.background = 'rgba(17,24,39,0.92)';
+      }
+    });
+
+    // Fake Loader Effect
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+    });
+
+  </script>
+
+</body>
+</html>
